@@ -1,0 +1,343 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Professional Portfolio Design System - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Core color palette - Purple Modern theme */
+    --background: 255 100% 99%;
+    --foreground: 260 15% 8%;
+    
+    /* Brand colors - Purple gradient theme */
+    --primary: 270 95% 60%;
+    --primary-light: 280 95% 75%;
+    --primary-dark: 260 95% 45%;
+    --primary-glow: 275 90% 85%;
+    
+    /* Accent colors - Purple palette */
+    --accent-purple: 300 95% 65%;
+    --accent-violet: 250 95% 70%;
+    --accent-indigo: 240 95% 65%;
+    
+    /* Gradients - Purple modern theme */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent-purple)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent-purple)) 50%, hsl(var(--accent-violet)) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(var(--background)) 0%, hsl(var(--primary-glow)) 100%);
+    
+    /* Shadows */
+    --shadow-soft: 0 4px 20px hsl(var(--primary) / 0.1);
+    --shadow-medium: 0 8px 30px hsl(var(--primary) / 0.15);
+    --shadow-strong: 0 20px 40px hsl(var(--primary) / 0.2);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.4);
+    
+    /* Animation variables */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    
+    /* UI component colors */
+    --card: 0 0% 98%;
+    --card-foreground: 220 15% 20%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 15% 20%;
+    
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 15% 20%;
+    
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 13% 46%;
+    
+    --accent: 197 71% 52%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 197 71% 52%;
+    
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark mode core colors - Purple Modern theme */
+    --background: 260 50% 3%;
+    --foreground: 260 15% 96%;
+    
+    /* Brand colors - Purple dark mode */
+    --primary: 270 95% 75%;
+    --primary-light: 280 95% 85%;
+    --primary-dark: 260 95% 60%;
+    --primary-glow: 275 90% 25%;
+    
+    /* Dark mode gradients - Purple */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent-purple)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent-purple)) 50%, hsl(var(--accent-violet)) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(260 40% 8%) 0%, hsl(var(--primary-glow)) 100%);
+    
+    /* Dark mode shadows */
+    --shadow-soft: 0 4px 20px hsl(0 0% 0% / 0.3);
+    --shadow-medium: 0 8px 30px hsl(0 0% 0% / 0.4);
+    --shadow-strong: 0 20px 40px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 40px hsl(var(--primary) / 0.3);
+    
+    /* UI component colors for dark mode */
+    --card: 224 71% 6%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 224 71% 6%;
+    --popover-foreground: 210 40% 98%;
+    
+    --secondary: 217 33% 18%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 217 33% 18%;
+    --muted-foreground: 215 20% 65%;
+    
+    --accent: 197 71% 52%;
+    --accent-foreground: 0 0% 100%;
+    
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 217 33% 18%;
+    --input: 217 33% 18%;
+    --ring: 197 71% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Hero section styles */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+  
+  /* Custom shadows */
+  .shadow-custom-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-custom-medium {
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .shadow-custom-strong {
+    box-shadow: var(--shadow-strong);
+  }
+  
+  .shadow-custom-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  /* Interactive elements */
+  .hover-lift {
+    transition: var(--transition-smooth);
+  }
+  
+  .hover-lift:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-strong);
+  }
+
+  /* Dark mode purple hover effects */
+  .dark .hover-lift:hover {
+    box-shadow: 0 20px 40px hsl(var(--primary) / 0.4), var(--shadow-glow);
+    transform: translateY(-8px) scale(1.02);
+  }
+
+  .dark button:hover,
+  .dark .hover\:bg-accent:hover {
+    background: hsl(var(--primary) / 0.1) !important;
+    border-color: hsl(var(--primary) / 0.3) !important;
+    color: hsl(var(--primary)) !important;
+  }
+
+  .dark a:hover {
+    color: hsl(var(--primary)) !important;
+    text-shadow: 0 0 8px hsl(var(--primary) / 0.5);
+  }
+  
+  .bounce-in {
+    animation: bounce-in 0.6s var(--transition-bounce);
+  }
+
+  /* Floating background elements */
+  .floating-orb {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+    pointer-events: none;
+    filter: blur(1px);
+  }
+
+  .floating-orb-1 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.1), hsl(var(--accent-purple) / 0.05), transparent);
+    top: 10%;
+    left: -200px;
+    animation: float-diagonal 25s ease-in-out infinite;
+  }
+
+  .floating-orb-2 {
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, hsl(var(--accent-purple) / 0.1), hsl(var(--accent-orange) / 0.05), transparent);
+    top: 60%;
+    right: -150px;
+    animation: float-vertical 20s ease-in-out infinite reverse;
+  }
+
+  .floating-orb-3 {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, hsl(var(--accent-orange) / 0.1), hsl(var(--primary) / 0.05), transparent);
+    bottom: 20%;
+    left: 20%;
+    animation: float-horizontal 22s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { 
+      opacity: 0.3; 
+      transform: scale(1);
+    }
+    50% { 
+      opacity: 1; 
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes float-diagonal {
+    0%, 100% { 
+      transform: translate(0, 0) scale(1); 
+    }
+    25% { 
+      transform: translate(100px, -50px) scale(1.1); 
+    }
+    50% { 
+      transform: translate(200px, 50px) scale(0.9); 
+    }
+    75% { 
+      transform: translate(50px, 100px) scale(1.05); 
+    }
+  }
+
+  @keyframes float-vertical {
+    0%, 100% { 
+      transform: translateY(0) scale(1); 
+    }
+    50% { 
+      transform: translateY(-80px) scale(1.1); 
+    }
+  }
+
+  @keyframes float-horizontal {
+    0%, 100% { 
+      transform: translateX(0) scale(1); 
+    }
+    33% { 
+      transform: translateX(60px) scale(0.95); 
+    }
+    66% { 
+      transform: translateX(-40px) scale(1.05); 
+    }
+  }
+
+  @keyframes starFloatUp {
+    0%, 100% { 
+      transform: translateY(0px) translateX(0px); 
+    }
+    25% { 
+      transform: translateY(-15px) translateX(5px); 
+    }
+    50% { 
+      transform: translateY(-30px) translateX(-3px); 
+    }
+    75% { 
+      transform: translateY(-10px) translateX(8px); 
+    }
+  }
+
+  @keyframes starFloatDown {
+    0%, 100% { 
+      transform: translateY(0px) translateX(0px); 
+    }
+    25% { 
+      transform: translateY(15px) translateX(-5px); 
+    }
+    50% { 
+      transform: translateY(30px) translateX(3px); 
+    }
+    75% { 
+      transform: translateY(10px) translateX(-8px); 
+    }
+  }
+}
+
+@layer utilities {
+  .text-gradient-primary {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Flip card styles */
+  .flip-card {
+    perspective: 1000px;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+  }
+
+  .flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  .flip-card-back {
+    transform: rotateY(180deg);
+  }
+  /* Hide scrollbar for all browsers */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari, Opera */
+}
+
+}
